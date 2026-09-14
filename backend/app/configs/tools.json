@@ -981,7 +981,7 @@
     "name": "字节转换",
     "category": "dev",
     "summary": "支持 B、KB、MB、GB、TB 与 KiB 系列互转。",
-    "description": "输入一个容量值后，可以在常见十进制和二进制单位之间切换。",
+    "description": "输入一个容量值后，可在 1000 进制（KB、MB、GB、TB）和 1024 进制（KiB、MiB、GiB、TiB）之间换算。",
     "input_mode": "text",
     "result_type": "text",
     "component": "ToolTextForm",
@@ -998,35 +998,35 @@
             "value": "B"
           },
           {
-            "label": "KB",
+            "label": "KB（1000 进制）",
             "value": "KB"
           },
           {
-            "label": "MB",
+            "label": "MB（1000 进制）",
             "value": "MB"
           },
           {
-            "label": "GB",
+            "label": "GB（1000 进制）",
             "value": "GB"
           },
           {
-            "label": "TB",
+            "label": "TB（1000 进制）",
             "value": "TB"
           },
           {
-            "label": "KiB",
+            "label": "KiB（1024 进制）",
             "value": "KiB"
           },
           {
-            "label": "MiB",
+            "label": "MiB（1024 进制）",
             "value": "MiB"
           },
           {
-            "label": "GiB",
+            "label": "GiB（1024 进制）",
             "value": "GiB"
           },
           {
-            "label": "TiB",
+            "label": "TiB（1024 进制）",
             "value": "TiB"
           }
         ]
@@ -1042,35 +1042,35 @@
             "value": "B"
           },
           {
-            "label": "KB",
+            "label": "KB（1000 进制）",
             "value": "KB"
           },
           {
-            "label": "MB",
+            "label": "MB（1000 进制）",
             "value": "MB"
           },
           {
-            "label": "GB",
+            "label": "GB（1000 进制）",
             "value": "GB"
           },
           {
-            "label": "TB",
+            "label": "TB（1000 进制）",
             "value": "TB"
           },
           {
-            "label": "KiB",
+            "label": "KiB（1024 进制）",
             "value": "KiB"
           },
           {
-            "label": "MiB",
+            "label": "MiB（1024 进制）",
             "value": "MiB"
           },
           {
-            "label": "GiB",
+            "label": "GiB（1024 进制）",
             "value": "GiB"
           },
           {
-            "label": "TiB",
+            "label": "TiB（1024 进制）",
             "value": "TiB"
           }
         ]

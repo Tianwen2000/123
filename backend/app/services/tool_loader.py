@@ -15,7 +15,9 @@ TOOLS_PATH = CONFIG_DIR / "tools.json"
 # 把已经在 tools.json 注册过的工具 slug 写到对应大类里，就会优先排在该大类前面。
 # 没写进这里的工具仍然正常可用，并会按 tools.json 原顺序排在已固定工具后面。
 CATEGORY_TOOL_ORDER = {
-    "dev": (),
+    "dev": (
+        "byte-converter",
+    ),
     "ops": (
         "text-format-cleaner",
         "invisible-control-chars",
