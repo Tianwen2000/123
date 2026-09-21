@@ -546,7 +546,7 @@ onBeforeUnmount(() => {
           <table v-else class="backoffice-table feedback-table">
             <thead>
               <tr>
-                <th>时间</th><th>类型</th><th>账号</th><th>设备ID</th><th>IP</th><th>工具</th><th>内容</th><th>联系方式</th><th>UA</th><th>来源页</th>
+                <th>时间(UTC)</th><th>类型</th><th>账号</th><th>设备ID</th><th>IP</th><th>工具</th><th>内容</th><th>联系方式</th><th>UA</th><th>来源页</th>
               </tr>
             </thead>
             <tbody>
@@ -574,7 +574,7 @@ onBeforeUnmount(() => {
           <p v-if="!logs.length" class="backoffice-empty">{{ dataLoading ? "正在刷新…" : "暂无日志" }}</p>
           <table v-else class="backoffice-table logs-table">
             <thead>
-              <tr><th>时间</th><th>事件</th><th>账号</th><th>设备ID</th><th>IP</th><th>UA</th></tr>
+              <tr><th>时间(UTC)</th><th>事件</th><th>账号</th><th>设备ID</th><th>IP</th><th>UA</th></tr>
             </thead>
             <tbody>
               <tr v-for="row in logs" :key="row.id">
@@ -592,11 +592,11 @@ onBeforeUnmount(() => {
         <section v-show="activePanel === 'toolUsage'" class="usage-log-panel">
           <form class="usage-filter-bar" @submit.prevent="applyToolUsageFilters">
             <label>
-              <span>开始时间</span>
+              <span>开始时间(UTC)</span>
               <input v-model="toolUsageFilters.startTime" type="datetime-local" />
             </label>
             <label>
-              <span>结束时间</span>
+              <span>结束时间(UTC)</span>
               <input v-model="toolUsageFilters.endTime" type="datetime-local" />
             </label>
             <label>
@@ -634,7 +634,7 @@ onBeforeUnmount(() => {
             <table v-else class="backoffice-table usage-table">
               <thead>
                 <tr>
-                  <th>时间</th><th>账号</th><th>设备ID</th><th>IP</th><th>工具</th><th>工具分类</th><th>操作</th><th>结果</th><th>耗时</th><th>输入长度</th><th>输出长度</th><th>错误码</th><th>错误信息</th><th>来源页</th><th>UA</th>
+                  <th>时间(UTC)</th><th>账号</th><th>设备ID</th><th>IP</th><th>工具</th><th>工具分类</th><th>操作</th><th>结果</th><th>耗时</th><th>输入长度</th><th>输出长度</th><th>错误码</th><th>错误信息</th><th>来源页</th><th>UA</th>
                 </tr>
               </thead>
               <tbody>
