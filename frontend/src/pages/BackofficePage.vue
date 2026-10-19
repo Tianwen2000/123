@@ -592,7 +592,11 @@ onBeforeUnmount(() => {
         <section v-show="activePanel === 'toolUsage'" class="usage-log-panel">
           <form class="usage-filter-bar" @submit.prevent="applyToolUsageFilters">
             <label>
-              <span>开始时间(UTC)</span>
+              <span>开始
+
+
+
+              (UTC)</span>
               <input v-model="toolUsageFilters.startTime" type="datetime-local" />
             </label>
             <label>

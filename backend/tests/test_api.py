@@ -1907,8 +1907,10 @@ def test_gif_mp4_conversion_filters_preserve_visual_content() -> None:
     gif_to_mp4_command = " ".join(commands[0])
     assert "drawbox" in gif_to_mp4_command
     assert "overlay" in gif_to_mp4_command
-    assert "pad=ceil(iw/2)*2:ceil(ih/2)*2" in gif_to_mp4_command
-    assert "scale=trunc(iw/2)*2" not in gif_to_mp4_command
+    assert "scale=trunc(iw/2)*2:trunc(ih/2)*2" in gif_to_mp4_command
+    assert "pad=ceil(iw/2)*2:ceil(ih/2)*2" not in gif_to_mp4_command
+    assert "-profile:v main" in gif_to_mp4_command
+    assert "-pix_fmt yuv420p" in gif_to_mp4_command
 
     mp4_to_gif_command = " ".join(commands[1])
     assert "palettegen" in mp4_to_gif_command

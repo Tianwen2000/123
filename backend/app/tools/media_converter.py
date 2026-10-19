@@ -7,6 +7,9 @@ from pathlib import Path
 from app.core.exceptions import AppException
 
 
+MOBILE_VIDEO_SCALE_FILTER = "scale=trunc(iw/2)*2:trunc(ih/2)*2"
+
+
 CONVERSION_SPECS = {
     "mp3-flac-converter": {
         "mp3_to_flac": {
@@ -36,14 +39,21 @@ CONVERSION_SPECS = {
         "mov_to_mp4": {
             "input_suffix": "mov",
             "output_suffix": "mp4",
-            "args": ["-i", "{input}", "-map", "0", "-c", "copy", "-movflags", "+faststart", "{output}"],
-            "fallback_args": [
+            "args": [
                 "-i",
                 "{input}",
                 "-map",
-                "0",
+                "0:v:0",
+                "-map",
+                "0:a?",
                 "-c:v",
                 "libx264",
+                "-profile:v",
+                "main",
+                "-pix_fmt",
+                "yuv420p",
+                "-vf",
+                MOBILE_VIDEO_SCALE_FILTER,
                 "-preset",
                 "medium",
                 "-crf",
@@ -104,11 +114,15 @@ CONVERSION_SPECS = {
                     "[0:v]format=rgba,split[fg][bg];"
                     "[bg]drawbox=x=0:y=0:w=iw:h=ih:color=white@1:t=fill[bg];"
                     "[bg][fg]overlay=format=auto,"
-                    "pad=ceil(iw/2)*2:ceil(ih/2)*2:0:0:color=white,"
+                    f"{MOBILE_VIDEO_SCALE_FILTER},"
                     "format=yuv420p"
                 ),
                 "-c:v",
                 "libx264",
+                "-profile:v",
+                "main",
+                "-pix_fmt",
+                "yuv420p",
                 "-preset",
                 "medium",
                 "-crf",
