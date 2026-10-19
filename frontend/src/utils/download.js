@@ -9,6 +9,12 @@ export function downloadBlob(filename, blob) {
   const link = document.createElement("a");
   link.href = url;
   link.download = filename;
+  link.style.display = "none";
+  document.body.appendChild(link);
   link.click();
-  URL.revokeObjectURL(url);
+  // 部分手机浏览器在 click 后仍需要异步读取 Blob URL，立即释放会导致下载文件不完整。
+  window.setTimeout(() => {
+    URL.revokeObjectURL(url);
+    link.remove();
+  }, 1000);
 }
