@@ -1258,22 +1258,17 @@ onBeforeUnmount(() => {
 }
 
 
-
 .backoffice-table-wrap {
   flex: 1;
   min-height: 0;
   overflow: auto;
-  cursor: grab;
+  cursor: default; /* 👈 改成这个！改完后，按住鼠标也不会再变成隐形的抓取了 */
   border-radius: 18px;
   background: #fff;
   border: 1px solid #e2eaf5;
   box-shadow: 0 18px 50px rgba(37, 49, 68, 0.07);
 }
 
-.backoffice-table-wrap.is-dragging {
-  cursor: grabbing;
-  user-select: none;
-}
 
 .backoffice-table-wrap::-webkit-scrollbar,
 .cell-scroll::-webkit-scrollbar {
@@ -1909,4 +1904,7 @@ onBeforeUnmount(() => {
     grid-template-columns: 1fr;
   }
 }
+
+
+
 </style>
